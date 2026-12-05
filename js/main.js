@@ -29,7 +29,7 @@
     document.body.appendChild(backdrop);
   }
   const setMenu=open=>{
-    if(open&&nav&&navLinks){navLinks.style.top=nav.offsetHeight+'px';} // drawer opens exactly below header
+    if(open&&nav&&navLinks){navLinks.style.top=nav.offsetHeight+'px';} // top sheet opens below the header
     navLinks?.classList.toggle('open',open);
     backdrop?.classList.toggle('show',open);
     if(burger) burger.textContent=open?'✕':'☰';
@@ -128,11 +128,35 @@
   document.getElementById('bookForm')?.addEventListener('submit',e=>{
     e.preventDefault();
     const v=id=>document.getElementById(id)?.value||'';
-    const msg=`*New Booking — RK Film's & Photography*%0A%0A*Name:* ${encodeURIComponent(v('fName'))}%0A*Phone:* ${encodeURIComponent(v('fPhone'))}%0A*Email:* ${encodeURIComponent(v('fEmail'))}%0A*Event:* ${encodeURIComponent(v('fType'))}%0A*Date:* ${encodeURIComponent(v('fDate'))}%0A*Location:* ${encodeURIComponent(v('fLoc'))}%0A*Budget:* ${encodeURIComponent(v('fBudget'))}%0A*Message:* ${encodeURIComponent(v('fMsg'))}`;
     // build with raw newlines then encode properly:
-    const text=encodeURIComponent(`*New Booking — RK Film's & Photography*\n\nName: ${v('fName')}\nPhone: ${v('fPhone')}\nEmail: ${v('fEmail')}\nEvent Type: ${v('fType')}\nEvent Date: ${v('fDate')}\nLocation: ${v('fLoc')}\nBudget: ${v('fBudget')}\nMessage: ${v('fMsg')}`);
-    window.open(`https://wa.me/917895941403?text=${text}`,'_blank');
+    const text=encodeURIComponent(`*New Booking — Shree Maruti Mandp Sarvis Veraval*\n\nName: ${v('fName')}\nPhone: ${v('fPhone')}\nEmail: ${v('fEmail')}\nEvent Type: ${v('fType')}\nEvent Date: ${v('fDate')}\nLocation: ${v('fLoc')}\nBudget: ${v('fBudget')}\nMessage: ${v('fMsg')}`);
+    window.open(`https://wa.me/919824657980?text=${text}`,'_blank');
   });
+
+  // Book Now popup on first site visit in this tab; booking opens WhatsApp.
+  if(!sessionStorage.getItem('marutiBookingPromptSeenV2')){
+    const popup=document.createElement('div');
+    popup.className='booking-popover';
+    popup.setAttribute('role','dialog');
+    popup.setAttribute('aria-modal','true');
+    popup.setAttribute('aria-labelledby','bookingPopupTitle');
+    popup.innerHTML=`<div class="booking-popover-card"><button class="pop-close" type="button" aria-label="Close booking form">×</button><h2 id="bookingPopupTitle">Book Now</h2><p>Plan your event decoration with Shree Maruti Mandp Sarvis Veraval.</p><form id="quickBookForm"><div class="pop-grid"><div><label for="quickName">Your name *</label><input id="quickName" name="name" autocomplete="name" required placeholder="Full name"></div><div><label for="quickPhone">Phone *</label><input id="quickPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{10,15}" placeholder="Your phone number"></div><div><label for="quickEmail">Email</label><input id="quickEmail" name="email" type="email" autocomplete="email" placeholder="Email address"></div><div><label for="quickEvent">Event *</label><select id="quickEvent" name="event" required><option value="" selected disabled>Select an event</option><option>Engagement Decoration</option><option>Wedding Decoration</option><option>Reception Decoration</option><option>Birthday Party Decoration</option><option>Baby Shower Decoration</option></select></div><div><label for="quickDate">Event date *</label><input id="quickDate" name="date" type="date" required></div><div><label for="quickLocation">Venue / location</label><input id="quickLocation" name="location" placeholder="Venue or city"></div><div><label for="quickBudget">Decoration budget</label><select id="quickBudget" name="budget"><option>Please discuss</option><option>₹15,000 – ₹40,000</option><option>₹40,000 – ₹70,000</option><option>₹70,000 – ₹1,00,000</option><option>₹1,00,000+</option></select></div></div><div style="margin-top:12px"><label for="quickMessage">Message / decoration details</label><textarea id="quickMessage" name="message" placeholder="Share your decoration ideas or requirements"></textarea></div><div class="pop-actions"><button type="submit" class="btn btn-gold">Continue on WhatsApp</button><button type="button" class="pop-later">Maybe later</button></div></form></div>`;
+    document.body.appendChild(popup);
+    const closePopup=()=>{popup.classList.remove('show');document.body.style.overflow='';sessionStorage.setItem('marutiBookingPromptSeenV2','1');};
+    popup.querySelector('.pop-close').addEventListener('click',closePopup);
+    popup.querySelector('.pop-later').addEventListener('click',closePopup);
+    popup.addEventListener('click',e=>{if(e.target===popup)closePopup();});
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&popup.classList.contains('show'))closePopup();});
+    popup.querySelector('#quickBookForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const f=new FormData(e.currentTarget);
+      const message=encodeURIComponent(`*Enquiry — Shree Maruti Mandp Sarvis Veraval*\n\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')||'Not provided'}\nEvent: ${f.get('event')}\nEvent date: ${f.get('date')}\nVenue / location: ${f.get('location')||'Not provided'}\nDecoration budget: ${f.get('budget')||'Not provided'}\nMessage: ${f.get('message')||'Not provided'}`);
+      sessionStorage.setItem('marutiBookingPromptSeenV2','1');
+      window.open(`https://wa.me/919824657980?text=${message}`,'_blank','noopener');
+      closePopup();
+    });
+    setTimeout(()=>{popup.classList.add('show');document.body.style.overflow='hidden';popup.querySelector('#quickName').focus({preventScroll:true});},900);
+  }
 
   // Footer year
   const yr=document.getElementById('year'); if(yr) yr.textContent=new Date().getFullYear();
