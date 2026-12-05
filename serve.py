@@ -13,6 +13,6 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", 8000), NoCacheHandler)
-    print("RK Films preview: http://localhost:8000 (no-cache mode)")
+    server = ThreadingHTTPServer(("127.0.0.1", 8001), NoCacheHandler)
+    print("RK Films preview: http://localhost:8001 (no-cache mode)")
     server.serve_forever()
