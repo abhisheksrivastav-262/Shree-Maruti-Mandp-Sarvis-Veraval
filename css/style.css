@@ -375,3 +375,8 @@ a,button{-webkit-tap-highlight-color:rgba(200,164,106,.25);touch-action:manipula
 .gujarati-support p{font-family:system-ui,'Noto Sans Gujarati','Shruti',sans-serif;margin:6px 0 0;color:var(--muted)}
 .gujarati-contact{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px}
 .gujarati-contact a{font-variant-numeric:tabular-nums}
+.call-float{position:fixed;right:22px;bottom:94px;z-index:900;width:60px;height:60px;border-radius:50%;background:var(--gold);color:#101010;display:grid;place-items:center;box-shadow:0 12px 34px rgba(200,164,106,.35);transition:transform .25s;font:700 .65rem/1 system-ui,sans-serif;gap:0}
+.call-float:hover{transform:scale(1.08)}
+.call-float svg{width:24px;height:24px}
+.call-float span{margin-top:-8px}
+@media(max-width:600px){.call-float{right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px}}
