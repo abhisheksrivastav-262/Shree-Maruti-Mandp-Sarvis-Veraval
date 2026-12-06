@@ -361,3 +361,17 @@ a,button{-webkit-tap-highlight-color:rgba(200,164,106,.25);touch-action:manipula
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* Gujarati business introduction */
+.gujarati-copy{font-family:system-ui,'Noto Sans Gujarati','Shruti',sans-serif;line-height:1.9;letter-spacing:0}
+.gujarati-feature{border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,rgba(200,164,106,.09),rgba(255,255,255,.018));padding:clamp(24px,5vw,54px);text-align:center}
+.gujarati-feature h2,.gujarati-feature h3{font-family:system-ui,'Noto Sans Gujarati','Shruti',sans-serif;letter-spacing:0;line-height:1.5}
+.gujarati-feature .eyebrow{letter-spacing:.08em}
+.gujarati-occasions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0}
+.gujarati-occasions span{padding:9px 15px;border:1px solid var(--line);border-radius:999px;color:var(--ivory);font-family:system-ui,'Noto Sans Gujarati','Shruti',sans-serif}
+.gujarati-support{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;text-align:left;margin:24px 0}
+.gujarati-support div{padding:18px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(0,0,0,.2)}
+.gujarati-support b{color:var(--gold);font-family:system-ui,'Noto Sans Gujarati','Shruti',sans-serif}
+.gujarati-support p{font-family:system-ui,'Noto Sans Gujarati','Shruti',sans-serif;margin:6px 0 0;color:var(--muted)}
+.gujarati-contact{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.gujarati-contact a{font-variant-numeric:tabular-nums}
